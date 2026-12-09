@@ -1,0 +1,1 @@
+GitHub Pages: 저장소에 ZIP 내부 파일을 모두 업로드하고 Settings > Pages > Deploy from a branch > main / root 선택. 생성된 HTTPS 주소를 휴대폰 Chrome에서 열고 메뉴 > 홈 화면에 추가 또는 앱 설치. iPhone Safari는 공유 > 홈 화면에 추가. 온라인에서 최초 실행 후 비행기 모드로 일정 열기 테스트. 지도는 인터넷 필요. 체크 상태는 해당 기기 브라우저에 저장. 원본 1일차 합계 및 오래된 우전 제목은 표시하지 않음. 주소가 원본에 없으면 장소 검색어를 복사함.

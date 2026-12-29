@@ -1,5 +1,4 @@
-const C='shanghai-v4-2';
-const F=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('shanghai-v4-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===self.location.origin)e.respondWith(caches.open(C).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)))});
+const key='sh-trip-20271229-v1';
+self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['./','./manifest.webmanifest','./icon192.png','./icon512.png'])).then(()=>self.skipWaiting()));
+self.onactivate=e=>e.waitUntil(self.clients.claim());
+self.onfetch=e=>{if(e.request.method==='GET'&&e.request.url.startsWith(self.registration.scope))e.respondWith(caches.open(key).then(async c=>{const k=e.request.mode==='navigate'?'./':e.request;try{const r=await fetch(e.request);if(r.ok)await c.put(k,r.clone());return r}catch{return c.match(k)}}))}
